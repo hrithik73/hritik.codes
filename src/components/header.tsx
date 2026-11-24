@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { usePageWidth } from "~/lib/use-page-width";
 import { ThemeSwitcher } from "./theme-switcher";
-import { useWeather, WeatherChip } from "./weather";
 
 const nav = [
   { label: "work", href: "/projects" },
@@ -18,7 +17,6 @@ export function Header() {
   const pathname = usePathname();
   // The home hero already says the name — don't say it twice
   const home = pathname === "/";
-  const weather = useWeather();
   const width = usePageWidth();
 
   return (
@@ -36,9 +34,6 @@ export function Header() {
           </Link>
         )}
         <nav className="ml-auto flex items-center gap-5">
-          {/* First child of a right-aligned row: it grows leftward when it
-              arrives, so the links don't shift */}
-          {weather && <WeatherChip weather={weather} />}
           {nav.map((item) => {
             const active = pathname.startsWith(item.href);
             return (

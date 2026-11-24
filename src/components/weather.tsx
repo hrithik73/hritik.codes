@@ -236,7 +236,14 @@ function WeatherIcon({ weather }: { weather: Weather }) {
 }
 
 /** Lives in the sticky header so it's seen; clicking it goes to the meadow. */
-export function WeatherChip({ weather }: { weather: Weather }) {
+export function WeatherChip({
+  weather,
+  inFooter = false,
+}: {
+  weather: Weather;
+  /** In the footer the meadow is already right there, so render plain text */
+  inFooter?: boolean;
+}) {
   function goToMeadow() {
     capture("weather_chip_clicked", { condition: weather.condition });
     const reduce = window.matchMedia(
@@ -245,6 +252,19 @@ export function WeatherChip({ weather }: { weather: Weather }) {
     document
       .querySelector(".site-footer")
       ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" });
+  }
+
+  if (inFooter) {
+    return (
+      <span
+        title={`${weather.summary} in ${weather.place} right now. The meadow knows.`}
+        className="wx-chip inline-flex items-center gap-1.5 text-sm text-muted tabular-nums"
+      >
+        <WeatherIcon weather={weather} />
+        {weather.temp}°
+        <span className="hidden sm:inline">in {weather.place}</span>
+      </span>
+    );
   }
 
   return (

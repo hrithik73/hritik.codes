@@ -7,7 +7,12 @@ import { capture } from "~/lib/analytics";
 import { usePageWidth } from "~/lib/use-page-width";
 import { FooterClock } from "./footer-clock";
 import { Meadow } from "./meadow";
-import { useWeather, WeatherFx, weatherAttributes } from "./weather";
+import {
+  useWeather,
+  WeatherChip,
+  WeatherFx,
+  weatherAttributes,
+} from "./weather";
 
 function XIcon() {
   return (
@@ -96,7 +101,10 @@ export function Footer() {
             );
           })}
         </nav>
-        <FooterClock />
+        <div className="flex shrink-0 items-center gap-4">
+          {weather && <WeatherChip weather={weather} inFooter />}
+          <FooterClock />
+        </div>
       </div>
       <Meadow className="-mt-7" />
     </footer>
