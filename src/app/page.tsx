@@ -74,8 +74,26 @@ export default function Home() {
                 className="font-medium text-ink underline decoration-accent/40 decoration-1 underline-offset-4 hover:decoration-accent transition-colors"
               >
                 Baazi Games
+              </a>
+              . Previously{" "}
+              <a
+                href="https://bharatpe.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline decoration-accent/40 decoration-1 underline-offset-4 hover:decoration-accent transition-colors"
+              >
+                BharatPe
               </a>{" "}
-              (the company behind PokerBaazi).
+              and{" "}
+              <a
+                href="https://cars24.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline decoration-accent/40 decoration-1 underline-offset-4 hover:decoration-accent transition-colors"
+              >
+                Cars24
+              </a>
+              .
             </p>
           </div>
 
@@ -83,8 +101,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Work */}
+      {/* Writing */}
       <section className="mb-14 anim-2">
+        <SectionHeading
+          title="Writing"
+          action={
+            <Link
+              href="/blog"
+              className="text-sm text-accent hover:text-ink transition-colors shrink-0"
+            >
+              all posts →
+            </Link>
+          }
+        />
+        <div>
+          {posts.length > 0 ? (
+            posts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex items-center justify-between py-3 -mx-3 px-3 rounded-lg hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              >
+                {/* Arrow rides after the title so dates sit flush right,
+                    lined up with the Work dates below */}
+                <span className="flex items-center gap-1.5 min-w-0 text-ink text-[15px]">
+                  {post.title}
+                  <ArrowUpRight
+                    className="w-4 h-4 shrink-0 text-accent opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  />
+                </span>
+                {post.date && (
+                  <span className="text-sm text-muted tabular-nums shrink-0 ml-4">
+                    {formatPostDate(post.date, {
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </span>
+                )}
+              </Link>
+            ))
+          ) : (
+            <p className="text-[15px] text-muted">Nothing published yet.</p>
+          )}
+        </div>
+      </section>
+
+      {/* Stack — hidden for now. To bring it back, import StackSection from
+          ~/components/stack-section and render it here with className='mb-14 anim-3',
+          then bump Work to anim-4. */}
+
+      {/* Work */}
+      <section className="anim-3">
         <SectionHeading
           title="Work"
           action={
@@ -112,7 +180,7 @@ export default function Home() {
                     alt=""
                     width={18}
                     height={18}
-                    className="rounded-full shrink-0 bg-white ring-[0.5px] ring-inset ring-black/[0.04] grayscale group-hover:grayscale-0 transition-[filter]"
+                    className="rounded-full shrink-0 bg-white ring-[0.5px] ring-inset ring-black/[0.04]"
                   />
                   <span className="text-ink font-medium text-[15px]">
                     {item.company}
@@ -130,56 +198,6 @@ export default function Home() {
               </p>
             </a>
           ))}
-        </div>
-      </section>
-
-      {/* Stack — hidden for now. To bring it back, import StackSection from
-          ~/components/stack-section and render it here with className='mb-14 anim-3',
-          then bump Writing to anim-4. */}
-
-      {/* Writing */}
-      <section className="anim-3">
-        <SectionHeading
-          title="Writing"
-          action={
-            <Link
-              href="/blog"
-              className="text-sm text-accent hover:text-ink transition-colors shrink-0"
-            >
-              all posts →
-            </Link>
-          }
-        />
-        <div>
-          {posts.length > 0 ? (
-            posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex items-center justify-between py-3 -mx-3 px-3 rounded-lg hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-              >
-                {/* Arrow rides after the title so dates sit flush right,
-                    lined up with the Work dates above */}
-                <span className="flex items-center gap-1.5 min-w-0 text-ink text-[15px]">
-                  {post.title}
-                  <ArrowUpRight
-                    className="w-4 h-4 shrink-0 text-accent opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                    aria-hidden="true"
-                  />
-                </span>
-                {post.date && (
-                  <span className="text-sm text-muted tabular-nums shrink-0 ml-4">
-                    {formatPostDate(post.date, {
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </span>
-                )}
-              </Link>
-            ))
-          ) : (
-            <p className="text-[15px] text-muted">Nothing published yet.</p>
-          )}
         </div>
       </section>
     </div>
