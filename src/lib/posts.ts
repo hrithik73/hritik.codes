@@ -15,9 +15,14 @@ export type PostMeta = {
   description?: string;
 };
 
+/** Post files, minus any marked `draft: true` in frontmatter. */
 function readPostFiles() {
   if (!existsSync(blogDir)) return [];
-  return readdirSync(blogDir).filter((file) => postExtension.test(file));
+  return readdirSync(blogDir).filter(
+    (file) =>
+      postExtension.test(file) &&
+      matter(readFileSync(join(blogDir, file), "utf8")).data.draft !== true,
+  );
 }
 
 function readPostFile(file: string) {

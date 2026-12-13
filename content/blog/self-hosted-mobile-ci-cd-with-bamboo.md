@@ -4,6 +4,7 @@ date: 2026/11/22
 description: How we ship our React Native app to testers and the app stores from one Mac in the office. How the pieces fit together, where the secrets live, and what it really costs compared with hosted CI.
 tag: react-native,expo,ci-cd,fastlane,bamboo,devops
 author: Hritik Singh
+draft: true
 ---
 
 Most guides to mobile CI start with "sign up for a hosted service". That's usually good advice, but it wasn't an option for us. The company already ran Atlassian Bamboo, iOS apps can only be built on a Mac, and paying for hosted Mac time adds up quickly when you ship a few builds a day for both iOS and Android.
